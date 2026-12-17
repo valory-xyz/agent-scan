@@ -77,9 +77,8 @@ When adding a new dependency, check:
 - If yes, is the script necessary, and is the package well-known?
 - Prefer alternatives with no install scripts for new additions.
 
-**Known live install-hook surface.** As of this writing, the production tree carries exactly **two** packages with non-trivial install hooks, both legitimate native bindings:
+**Known live install-hook surface.** As of this writing, the tree carries exactly **one** package with a non-trivial install hook, a legitimate native binding:
 
-- [`sharp`](https://www.npmjs.com/package/sharp) — Next.js's image-optimization library. Pulled in directly by `next`. Its `install` hook fetches a prebuilt native binary if one is available for the runner's platform, otherwise builds from source.
 - [`unrs-resolver`](https://www.npmjs.com/package/unrs-resolver) — Rust-based module resolver from the unrs project. Reaches the tree as a transitive of `eslint-config-next > eslint-import-resolver-typescript`. `napi-postinstall` validation step — verifies the platform-correct NAPI binding is in place; no network/exec at install time.
 
 The full set is enumerated in [`frontend/.supply-chain/install-hooks.allowlist`](./frontend/.supply-chain/install-hooks.allowlist) and a new entry in the tree fails CI until explicitly added — see the `install-hooks` job in [§5](#5-audit-in-ci).

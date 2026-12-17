@@ -22,7 +22,7 @@
     "license-check:test": "node --test scripts/license-check.test.mjs"
   },
   "dependencies": {
-    "next": "16.2.6",
+    "next": "16.4.5",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
